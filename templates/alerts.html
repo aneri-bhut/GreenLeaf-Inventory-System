@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h2 class="mb-3">Inventory Alerts</h2>
+<div class="card p-3 mb-4"><h4 class="text-danger">Low Stock — Reorder Required</h4>
+<table class="table"><thead><tr><th>Product</th><th>Available</th><th>Reorder level</th></tr></thead><tbody>
+{% for p in low %}<tr><td>{{ p.name }}</td><td>{{ p.stock_qty }}</td><td>{{ p.reorder_level }}</td></tr>{% else %}<tr><td colspan="3">No low-stock products.</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="card p-3"><h4 class="text-warning">Expiring within 15 days</h4>
+<table class="table"><thead><tr><th>Product</th><th>Expiry date</th><th>Stock</th></tr></thead><tbody>
+{% for p in expiring %}<tr><td>{{ p.name }}</td><td>{{ p.expiry_date }}</td><td>{{ p.stock_qty }}</td></tr>{% else %}<tr><td colspan="3">No products expiring soon.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

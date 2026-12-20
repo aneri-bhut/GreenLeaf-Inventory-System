@@ -1,0 +1,11 @@
+body { background:#f4f8f5; color:#203329; }
+.navbar .nav-link { color:#fff !important; }
+.card, .stat-card { border:0; border-radius:16px; box-shadow:0 4px 18px rgba(20,70,40,.07); }
+.stat-card { background:#fff; padding:22px; height:100%; }
+.stat-value { font-size:2rem; font-weight:800; color:#198754; margin-top:8px; }
+.login-wrap { min-height:75vh; display:grid; place-items:center; }
+.login-wrap .card { width:min(100%,430px); }
+.form-card { max-width:650px; }
+.chart { width:100%; height:auto; object-fit:contain; }
+.bill-paper { max-width:800px; margin:auto; }
+@media print { nav, .no-print { display:none !important; } body { background:#fff; } .bill-paper { box-shadow:none; } }

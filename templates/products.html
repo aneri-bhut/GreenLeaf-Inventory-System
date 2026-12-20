@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Products | GreenLeaf{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>Product Management</h2>
+{% if session.get('role')=='admin' %}<a class="btn btn-success" href="{{ url_for('add_product') }}">+ Add Product</a>{% endif %}</div>
+<form class="row g-2 mb-3">
+ <div class="col-md-5"><input class="form-control" name="q" value="{{ q }}" placeholder="Search product"></div>
+ <div class="col-md-4"><select class="form-select" name="category"><option value="">All categories</option>
+ {% for c in categories %}<option value="{{ c.category }}" {% if selected_category==c.category %}selected{% endif %}>{{ c.category }}</option>{% endfor %}</select></div>
+ <div class="col-md-3"><button class="btn btn-outline-success">Search / Filter</button></div>
+</form>
+{% if session.get('role')=='admin' %}
+<div class="d-flex flex-wrap gap-2 mb-3">
+ <a class="btn btn-outline-primary btn-sm" href="{{ url_for('export_products') }}">Export Products CSV</a>
+ <form action="{{ url_for('import_products') }}" method="post" enctype="multipart/form-data" class="d-flex gap-2">
+  <input class="form-control form-control-sm" type="file" name="file" accept=".csv" required>
+  <button class="btn btn-outline-primary btn-sm">Import CSV</button>
+ </form>
+</div>{% endif %}
+<div class="table-responsive"><table class="table table-hover align-middle bg-white">
+<thead><tr><th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Reorder</th><th>Expiry</th>{% if session.get('role')=='admin' %}<th>Actions</th>{% endif %}</tr></thead>
+<tbody>{% for p in products %}<tr><td>{{ p.product_id }}</td><td>{{ p.name }}</td><td>{{ p.category }}</td><td>₹{{ '%.2f'|format(p.unit_price) }}</td><td>{{ p.stock_qty }}</td><td>{{ p.reorder_level }}</td><td>{{ p.expiry_date or '-' }}</td>
+{% if session.get('role')=='admin' %}<td class="d-flex gap-1"><a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit_product',pid=p.product_id) }}">Edit</a>
+<form method="post" action="{{ url_for('delete_product',pid=p.product_id) }}" onsubmit="return confirm('Delete this product?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td>{% endif %}</tr>
+{% else %}<tr><td colspan="8" class="text-center">No products found.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

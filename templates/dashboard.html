@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Dashboard | GreenLeaf{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4"><div><h2 class="fw-bold">Analytics Dashboard</h2><p class="text-muted">Inventory and sales overview</p></div>
+<a class="btn btn-success" href="{{ url_for('billing') }}">Create New Bill</a></div>
+<div class="row g-3 mb-4">
+ {% for label,value in [('Total Revenue','₹' ~ data.revenue),('Total Bills',data.bills),('Products',data.products),('Low Stock Items',data.low_stock)] %}
+ <div class="col-md-3"><div class="stat-card"><div class="text-muted">{{ label }}</div><div class="stat-value">{{ value }}</div></div></div>
+ {% endfor %}
+</div>
+<div class="row g-3">
+ <div class="col-lg-6"><div class="card p-3"><h5>Daily Sales</h5><img class="chart" src="{{ url_for('static',filename=data.daily_chart) }}"></div></div>
+ <div class="col-lg-6"><div class="card p-3"><h5>Top 10 Selling Products</h5><img class="chart" src="{{ url_for('static',filename=data.top_chart) }}"></div></div>
+ <div class="col-lg-6"><div class="card p-3"><h5>Category-wise Sales Share</h5><img class="chart" src="{{ url_for('static',filename=data.category_chart) }}"></div></div>
+</div>
+{% endblock %}

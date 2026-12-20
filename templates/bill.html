@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<div class="card p-4 bill-paper">
+ <div class="text-center"><h2 class="text-success">GreenLeaf Grocers</h2><p>Sales Invoice</p></div>
+ <p><strong>Bill #:</strong> {{ sale.sale_id }}<br><strong>Date:</strong> {{ sale.sale_date }} {{ sale.sale_time }}<br><strong>Cashier:</strong> {{ sale.username }}</p>
+ <table class="table"><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead><tbody>
+ {% for item in items %}<tr><td>{{ item.name }}</td><td>{{ item.quantity }}</td><td>₹{{ '%.2f'|format(item.price) }}</td><td>₹{{ '%.2f'|format(item.line_total) }}</td></tr>{% endfor %}
+ </tbody></table>
+ <div class="text-end"><p>Subtotal: ₹{{ '%.2f'|format(sale.total_amount) }}</p><p>Discount: ₹{{ '%.2f'|format(sale.discount) }}</p><h4>Grand Total: ₹{{ '%.2f'|format(sale.final_amount) }}</h4></div>
+ <div class="d-flex gap-2 no-print"><button class="btn btn-success" onclick="window.print()">Print Bill</button><a class="btn btn-outline-success" href="{{ url_for('billing') }}">New Bill</a></div>
+</div>{% endblock %}

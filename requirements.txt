@@ -1,0 +1,5 @@
+Flask>=3.0
+pandas>=2.0
+matplotlib>=3.7
+Werkzeug>=3.0
+pytest>=8.0

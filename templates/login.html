@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Login | GreenLeaf{% endblock %}
+{% block content %}
+<div class="login-wrap"><div class="card shadow p-4">
+ <h2 class="text-success fw-bold">GreenLeaf Grocers</h2><p class="text-muted">Inventory & Sales Management</p>
+ <form method="post">
+  <label class="form-label">Username</label><input class="form-control mb-3" name="username" required>
+  <label class="form-label">Password</label><input class="form-control mb-3" type="password" name="password" required>
+  <button class="btn btn-success w-100">Login</button>
+ </form>
+ <small class="text-muted mt-3">Demo: admin / Admin@123 or cashier / Cashier@123</small>
+</div></div>
+{% endblock %}
